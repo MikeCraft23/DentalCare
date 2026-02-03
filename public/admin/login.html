@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrativo - DentalCare</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .admin-login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a56db 0%, #0d3b8c 100%);
+            padding: 20px;
+        }
+        .admin-login-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .admin-badge {
+            background: #1a56db;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        .admin-login-card h1 {
+            color: #1e3a5f;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        .admin-login-card p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #1e3a5f;
+            font-weight: 500;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #1a56db;
+        }
+        .btn-admin {
+            width: 100%;
+            padding: 16px;
+            background: #1a56db;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-admin:hover {
+            background: #0d3b8c;
+        }
+        .btn-admin:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .toggle-form {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .toggle-form a {
+            color: #1a56db;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .alert {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .alert-error {
+            background: #fee2e2;
+            color: #dc2626;
+            border: 1px solid #fca5a5;
+        }
+        .alert-success {
+            background: #d1fae5;
+            color: #059669;
+            border: 1px solid #6ee7b7;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: white;
+            text-decoration: none;
+        }
+        .setup-notice {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            color: #92400e;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        #registerForm { display: none; }
+        .debug-info {
+            background: #f0f0f0;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 12px;
+            font-family: monospace;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-login-container">
+        <div>
+            <div class="admin-login-card">
+                <span class="admin-badge">PANEL ADMINISTRATIVO</span>
+                
+                <div id="setupNotice" class="setup-notice" style="display: none;">
+                    No hay administradores registrados. Registra el primer administrador para comenzar.
+                </div>
+                
+                <div class="alert alert-error" id="alertError"></div>
+                <div class="alert alert-success" id="alertSuccess"></div>
+                
+                <!-- Login Form -->
+                <form id="loginForm">
+                    <h1>Iniciar Sesión</h1>
+                    <p>Accede al panel de administración</p>
+                    
+                    <div class="form-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" id="loginEmail" required placeholder="doctor@dentalcare.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Contraseña</label>
+                        <input type="password" id="loginPassword" required placeholder="••••••••">
+                    </div>
+                    
+                    <button type="submit" class="btn-admin" id="loginBtn">Ingresar al Panel</button>
+                    
+                    <div class="toggle-form">
+                        <a href="#" id="showRegister">¿Primer uso? Registrar administrador</a>
+                    </div>
+                    
+                    <div class="debug-info" id="debugInfo"></div>
+                </form>
+                
+                <!-- Register Form -->
+                <form id="registerForm">
+                    <h1>Registrar Administrador</h1>
+                    <p>Crea una cuenta de administrador</p>
+                    
+                    <div class="form-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" id="regNombre" required placeholder="Dr. Juan Pérez">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" id="regEmail" required placeholder="doctor@clinica.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Contraseña</label>
+                        <input type="password" id="regPassword" required placeholder="Mínimo 6 caracteres" minlength="6">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Confirmar Contraseña</label>
+                        <input type="password" id="regPasswordConfirm" required placeholder="Repite la contraseña">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Código de Seguridad</label>
+                        <input type="text" id="regCodigo" required placeholder="Código proporcionado">
+                        <small style="color: #666; font-size: 12px;">Código: DENTAL2024</small>
+                    </div>
+                    
+                    <button type="submit" class="btn-admin" id="regBtn">Registrar Administrador</button>
+                    
+                    <div class="toggle-form">
+                        <a href="#" id="showLogin">Ya tengo cuenta, iniciar sesión</a>
+                    </div>
+                </form>
+            </div>
+            
+            <a href="../index.html" class="back-link">← Volver al sitio web</a>
+        </div>
+    </div>
+    
+    <script>
+        const API_URL = '../../api';
+        
+        async function checkAdminExists() {
+            try {
+                const response = await fetch(`${API_URL}/auth/check-admin.php`);
+                const data = await response.json();
+                
+                if (!data.exists) {
+                    document.getElementById('setupNotice').style.display = 'block';
+                    document.getElementById('showRegister').click();
+                }
+            } catch (error) {
+                console.error('Error checking admin:', error);
+            }
+        }
+        
+        document.getElementById('showRegister').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'block';
+        });
+        
+        document.getElementById('showLogin').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('registerForm').style.display = 'none';
+            document.getElementById('loginForm').style.display = 'block';
+        });
+        
+        function showAlert(type, message) {
+            const alertEl = document.getElementById(type === 'error' ? 'alertError' : 'alertSuccess');
+            const otherAlert = document.getElementById(type === 'error' ? 'alertSuccess' : 'alertError');
+            otherAlert.style.display = 'none';
+            alertEl.textContent = message;
+            alertEl.style.display = 'block';
+            setTimeout(() => alertEl.style.display = 'none', 5000);
+        }
+        
+        function showDebug(info) {
+            const debugEl = document.getElementById('debugInfo');
+            debugEl.textContent = JSON.stringify(info, null, 2);
+            debugEl.style.display = 'block';
+        }
+        
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const loginBtn = document.getElementById('loginBtn');
+            
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Ingresando...';
+            
+            try {
+                const response = await fetch(`${API_URL}/auth/login-admin.php`, {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const responseText = await response.text();
+                
+                let data;
+                try {
+                    data = JSON.parse(responseText);
+                } catch (parseError) {
+                    showAlert('error', 'Error en respuesta del servidor');
+                    showDebug({ error: 'Invalid JSON', response: responseText });
+                    return;
+                }
+                
+                if (data.success) {
+                    localStorage.setItem('admin_id', data.user_id);
+                    localStorage.setItem('admin_nombre', data.user_name);
+                    localStorage.setItem('user_type', 'admin');
+                    
+                    showAlert('success', 'Acceso correcto. Redirigiendo...');
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1000);
+                } else {
+                    showAlert('error', data.message || 'Credenciales incorrectas');
+                }
+            } catch (error) {
+                showAlert('error', 'Error de conexión: ' + error.message);
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'Ingresar al Panel';
+            }
+        });
+        
+        // Register
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const nombre = document.getElementById('regNombre').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const passwordConfirm = document.getElementById('regPasswordConfirm').value;
+            const codigo = document.getElementById('regCodigo').value.trim();
+            const regBtn = document.getElementById('regBtn');
+            
+            if (password !== passwordConfirm) {
+                showAlert('error', 'Las contraseñas no coinciden');
+                return;
+            }
+            
+            if (codigo !== 'DENTAL2024') {
+                showAlert('error', 'Código de seguridad incorrecto');
+                return;
+            }
+            
+            regBtn.disabled = true;
+            regBtn.textContent = 'Registrando...';
+            
+            try {
+                const response = await fetch(`${API_URL}/auth/registro-admin.php`, {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({ nombre, email, password, codigo })
+                });
+                
+                const responseText = await response.text();
+                
+                let data;
+                try {
+                    data = JSON.parse(responseText);
+                } catch (parseError) {
+                    showAlert('error', 'Error en respuesta del servidor');
+                    return;
+                }
+                
+                if (data.success) {
+                    showAlert('success', 'Administrador registrado. Ahora puedes iniciar sesión.');
+                    setTimeout(() => {
+                        document.getElementById('showLogin').click();
+                        document.getElementById('loginEmail').value = email;
+                    }, 2000);
+                } else {
+                    showAlert('error', data.message || 'Error al registrar');
+                }
+            } catch (error) {
+                showAlert('error', 'Error de conexión: ' + error.message);
+            } finally {
+                regBtn.disabled = false;
+                regBtn.textContent = 'Registrar Administrador';
+            }
+        });
+        
+        const existingUserType = localStorage.getItem('user_type');
+        if (existingUserType === 'admin') {
+            window.location.href = 'dashboard.html';
+        } else {
+            checkAdminExists();
+        }
+    </script>
+</body>
+</html>

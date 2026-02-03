@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar Cita - DentalCare</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-card" style="max-width: 600px;">
+            <div class="auth-header">
+                <a href="index.html" class="logo" style="justify-content: center; margin-bottom: 1.5rem;">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2C8 2 6 5 6 8c0 3 1 5 2 7s2 5 2 7c0 1 1 2 2 2s2-1 2-2c0-2 1-5 2-7s2-4 2-7c0-3-2-6-6-6z"/>
+                    </svg>
+                    DentalCare
+                </a>
+                <h1>Agendar Nueva Cita</h1>
+                <p>Selecciona el doctor, servicio, fecha y hora de tu preferencia</p>
+            </div>
+            
+            <div id="alert-container"></div>
+            
+            <form id="cita-form">
+                <!-- Agregado selector de doctor -->
+                <div class="form-group">
+                    <label for="doctor">Doctor *</label>
+                    <select id="doctor" name="doctor" required>
+                        <option value="">Selecciona un doctor</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="servicio">Servicio *</label>
+                    <select id="servicio" name="servicio" required>
+                        <option value="">Selecciona un servicio</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fecha">Fecha *</label>
+                        <input type="date" id="fecha" name="fecha" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hora">Hora disponible *</label>
+                        <select id="hora" name="hora" required>
+                            <option value="">Selecciona primero una fecha</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="notas">Notas o síntomas (opcional)</label>
+                    <textarea id="notas" name="notas" rows="3" placeholder="Describe brevemente el motivo de tu visita o síntomas..."></textarea>
+                </div>
+                
+                <div id="resumen" style="display: none; background: var(--off-white); padding: 1rem; border-radius: 10px; margin-bottom: 1.5rem;">
+                    <h4 style="margin-bottom: 0.5rem;">Resumen de tu cita:</h4>
+                    <p id="resumen-texto"></p>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block btn-large">Confirmar Cita</button>
+            </form>
+            
+            <div class="form-footer">
+                <a href="paciente/dashboard.html">Volver a mi panel</a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const userId = localStorage.getItem('user_id');
+        if (!userId) {
+            window.location.href = 'registro.html';
+        }
+        
+        let servicios = [];
+        let doctores = [];
+        
+        async function loadDoctores() {
+            try {
+                const response = await fetch('../api/admin/listar.php');
+                const data = await response.json();
+                
+                if (data.success) {
+                    doctores = data.data;
+                    const select = document.getElementById('doctor');
+                    
+                    data.data.forEach(d => {
+                        const option = document.createElement('option');
+                        option.value = d.id;
+                        option.textContent = `${d.nombre}${d.especialidad ? ' - ' + d.especialidad : ''}`;
+                        select.appendChild(option);
+                    });
+                }
+            } catch (error) {
+                console.error('Error cargando doctores:', error);
+            }
+        }
+        
+        // Cargar servicios
+        async function loadServicios() {
+            try {
+                const response = await fetch('../api/servicios/listar.php');
+                const data = await response.json();
+                
+                if (data.success) {
+                    servicios = data.data;
+                    const select = document.getElementById('servicio');
+                    
+                    data.data.forEach(s => {
+                        const option = document.createElement('option');
+                        option.value = s.id;
+                        option.textContent = `${s.nombre} - $${s.precio}`;
+                        select.appendChild(option);
+                    });
+                }
+            } catch (error) {
+                console.error('Error cargando servicios:', error);
+            }
+        }
+        
+        async function loadHorarios(fecha) {
+            const doctorId = document.getElementById('doctor').value;
+            if (!doctorId) {
+                document.getElementById('hora').innerHTML = '<option value="">Selecciona primero un doctor</option>';
+                return;
+            }
+            
+            try {
+                const response = await fetch(`../api/citas/horarios-disponibles.php?fecha=${fecha}&doctor_id=${doctorId}`);
+                const data = await response.json();
+                
+                const select = document.getElementById('hora');
+                select.innerHTML = '<option value="">Selecciona una hora</option>';
+                
+                if (data.success && data.disponibles.length > 0) {
+                    data.disponibles.forEach(h => {
+                        const option = document.createElement('option');
+                        option.value = h;
+                        option.textContent = h;
+                        select.appendChild(option);
+                    });
+                } else {
+                    select.innerHTML = '<option value="">No hay horarios disponibles</option>';
+                }
+            } catch (error) {
+                console.error('Error cargando horarios:', error);
+            }
+        }
+        
+        // Configurar fecha mínima (mañana)
+        const fechaInput = document.getElementById('fecha');
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        fechaInput.min = tomorrow.toISOString().split('T')[0];
+        
+        document.getElementById('doctor').addEventListener('change', function() {
+            const fecha = document.getElementById('fecha').value;
+            if (fecha) loadHorarios(fecha);
+            updateResumen();
+        });
+        
+        fechaInput.addEventListener('change', function() {
+            loadHorarios(this.value);
+            updateResumen();
+        });
+        
+        document.getElementById('servicio').addEventListener('change', updateResumen);
+        document.getElementById('hora').addEventListener('change', updateResumen);
+        
+        function updateResumen() {
+            const doctorId = document.getElementById('doctor').value;
+            const servicioId = document.getElementById('servicio').value;
+            const fecha = document.getElementById('fecha').value;
+            const hora = document.getElementById('hora').value;
+            
+            if (doctorId && servicioId && fecha && hora) {
+                const doctor = doctores.find(d => d.id == doctorId);
+                const servicio = servicios.find(s => s.id == servicioId);
+                const fechaFormateada = new Date(fecha + 'T00:00:00').toLocaleDateString('es-ES', {
+                    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+                });
+                
+                document.getElementById('resumen-texto').innerHTML = `
+                    <strong>Doctor:</strong> ${doctor.nombre}<br>
+                    <strong>Servicio:</strong> ${servicio.nombre}<br>
+                    <strong>Fecha:</strong> ${fechaFormateada}<br>
+                    <strong>Hora:</strong> ${hora}<br>
+                    <strong>Precio:</strong> $${servicio.precio}
+                `;
+                document.getElementById('resumen').style.display = 'block';
+            } else {
+                document.getElementById('resumen').style.display = 'none';
+            }
+        }
+        
+        document.getElementById('cita-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                paciente_id: userId,
+                doctor_id: document.getElementById('doctor').value,
+                servicio_id: document.getElementById('servicio').value,
+                fecha: document.getElementById('fecha').value,
+                hora: document.getElementById('hora').value,
+                notas: document.getElementById('notas').value
+            };
+            
+            try {
+                const response = await fetch('../api/citas/crear.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showAlert('¡Cita agendada exitosamente! Redirigiendo...', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'paciente/dashboard.html';
+                    }, 2000);
+                } else {
+                    showAlert(data.message, 'error');
+                }
+            } catch (error) {
+                showAlert('Error de conexión', 'error');
+            }
+        });
+        
+        function showAlert(message, type) {
+            const container = document.getElementById('alert-container');
+            container.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+        }
+        
+        loadDoctores();
+        loadServicios();
+    </script>
+</body>
+</html>

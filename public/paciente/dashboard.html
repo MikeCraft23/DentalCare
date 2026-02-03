@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Panel - DentalCare</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <a href="../index.html" class="sidebar-logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2C8 2 6 5 6 8c0 3 1 5 2 7s2 5 2 7c0 1 1 2 2 2s2-1 2-2c0-2 1-5 2-7s2-4 2-7c0-3-2-6-6-6z"/>
+                </svg>
+                DentalCare
+            </a>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Inicio</a></li>
+                <li><a href="mis-citas.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>Mis Citas</a></li>
+                <!-- Agregado enlace a Mis Facturas -->
+                <li><a href="mis-facturas.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>Mis Facturas</a></li>
+                <!-- Agregado enlace a Notificaciones con badge -->
+                <li>
+                    <a href="mis-notificaciones.html" style="position: relative;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                        Notificaciones
+                        <span id="notif-badge" class="notif-badge" style="display: none;"></span>
+                    </a>
+                </li>
+                <li><a href="mi-historial.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>Mi Historial</a></li>
+                <li><a href="mi-perfil.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>Mi Perfil</a></li>
+                <li><a href="#" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>Cerrar Sesión</a></li>
+            </ul>
+        </aside>
+        
+        <main class="main-content">
+            <div class="dashboard-header">
+                <h1>Bienvenido, <span id="user-name">Paciente</span></h1>
+                <div class="user-info">
+                    <a href="../agendar-cita.html" class="btn btn-primary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        Nueva Cita
+                    </a>
+                </div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="citas-pendientes">0</h3>
+                        <p>Citas Pendientes</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="citas-completadas">0</h3>
+                        <p>Citas Completadas</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon yellow">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="proxima-cita">--</h3>
+                        <p>Próxima Cita</p>
+                    </div>
+                </div>
+                <!-- Nueva card de notificaciones -->
+                <div class="stat-card" onclick="window.location.href='mis-notificaciones.html'" style="cursor: pointer;">
+                    <div class="stat-icon" style="background: #fef3c7; color: #f59e0b;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="notif-count">0</h3>
+                        <p>Notificaciones</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="data-card">
+                <div class="card-header">
+                    <h2>Mis Próximas Citas</h2>
+                    <a href="mis-citas.html" class="btn btn-secondary">Ver todas</a>
+                </div>
+                <div id="citas-container">
+                    <div class="loading"><div class="spinner"></div></div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <style>
+        .notif-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #ef4444;
+            color: white;
+            font-size: 0.75rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            min-width: 18px;
+            text-align: center;
+        }
+    </style>
+    
+    <script>
+        const userId = localStorage.getItem('user_id');
+        const userName = localStorage.getItem('user_name');
+        
+        if (!userId) {
+            window.location.href = '../login.html';
+        }
+        
+        document.getElementById('user-name').textContent = userName || 'Paciente';
+        
+        async function loadCitas() {
+            try {
+                const response = await fetch(`../../api/citas/listar.php?paciente_id=${userId}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const citas = data.data;
+                    const container = document.getElementById('citas-container');
+                    
+                    const pendientes = citas.filter(c => c.estado === 'pendiente' || c.estado === 'confirmada');
+                    const completadas = citas.filter(c => c.estado === 'completada');
+                    
+                    document.getElementById('citas-pendientes').textContent = pendientes.length;
+                    document.getElementById('citas-completadas').textContent = completadas.length;
+                    
+                    const futuras = pendientes.filter(c => new Date(c.fecha) >= new Date()).sort((a, b) => new Date(a.fecha) - new Date(b.fecha));
+                    
+                    if (futuras.length > 0) {
+                        const proxima = futuras[0];
+                        document.getElementById('proxima-cita').textContent = formatDate(proxima.fecha);
+                    }
+                    
+                    if (pendientes.length === 0) {
+                        container.innerHTML = '<p style="text-align: center; color: var(--gray-500); padding: 2rem;">No tienes citas pendientes. <a href="../agendar-cita.html">Agenda una nueva cita</a></p>';
+                    } else {
+                        container.innerHTML = pendientes.slice(0, 5).map(cita => `
+                            <div class="appointment-card">
+                                <div class="appointment-info">
+                                    <h3>${cita.servicio_nombre}</h3>
+                                    <p>${cita.notas || 'Sin notas adicionales'}</p>
+                                </div>
+                                <div class="appointment-time">
+                                    <div class="date">${formatDate(cita.fecha)}</div>
+                                    <div class="time">${cita.hora.substring(0, 5)}</div>
+                                    <span class="badge badge-${cita.estado}">${cita.estado}</span>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+                }
+            } catch (error) {
+                console.error('Error cargando citas:', error);
+            }
+        }
+        
+        async function loadNotificaciones() {
+            try {
+                const response = await fetch(`../../api/notificaciones/contar-no-leidas.php?paciente_id=${userId}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const count = data.count;
+                    document.getElementById('notif-count').textContent = count;
+                    
+                    const badge = document.getElementById('notif-badge');
+                    if (count > 0) {
+                        badge.textContent = count;
+                        badge.style.display = 'block';
+                    } else {
+                        badge.style.display = 'none';
+                    }
+                }
+            } catch (error) {
+                console.error('Error cargando notificaciones:', error);
+            }
+        }
+        
+        function formatDate(dateStr) {
+            const date = new Date(dateStr + 'T00:00:00');
+            return date.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+        
+        function logout() {
+            localStorage.clear();
+            window.location.href = '../index.html';
+        }
+        
+        loadCitas();
+        loadNotificaciones();
+    </script>
+</body>
+</html>

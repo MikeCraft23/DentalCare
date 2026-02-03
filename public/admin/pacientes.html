@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacientes - DentalCare CRM</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="../index.html" class="sidebar-logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2C8 2 6 5 6 8c0 3 1 5 2 7s2 5 2 7c0 1 1 2 2 2s2-1 2-2c0-2 1-5 2-7s2-4 2-7c0-3-2-6-6-6z"/>
+                </svg>
+                DentalCare
+            </a>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Dashboard</a></li>
+                <li><a href="citas.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>Citas</a></li>
+                <li><a href="pacientes.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Pacientes</a></li>
+                <li><a href="historial.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>Historial Clínico</a></li>
+                <li><a href="pagos.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>Pagos</a></li>
+                <li><a href="servicios.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle></svg>Servicios</a></li>
+                <li><a href="#" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>Cerrar Sesión</a></li>
+            </ul>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="dashboard-header">
+                <h1>Gestión de Pacientes</h1>
+                <div class="user-info">
+                    <input type="text" id="search" placeholder="Buscar paciente..." style="padding: 0.75rem 1rem; border: 2px solid var(--gray-200); border-radius: 8px; margin-right: 1rem;">
+                </div>
+            </div>
+            
+            <div class="data-card">
+                <div class="card-header">
+                    <h2>Lista de Pacientes</h2>
+                    <span id="total-count" style="color: var(--gray-500);">0 pacientes</span>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Email</th>
+                            <th>Teléfono</th>
+                            <th>Fecha Registro</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pacientes-tbody">
+                        <tr>
+                            <td colspan="5" style="text-align: center;">Cargando...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Modal Ver Paciente -->
+    <div class="modal-overlay" id="modal-paciente">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Información del Paciente</h2>
+                <button class="modal-close" onclick="closeModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+    
+    <script>
+        const userType = localStorage.getItem('user_type');
+        if (userType !== 'admin') {
+            window.location.href = 'login.html';
+        }
+        
+        const API_URL = '../../api';
+        
+        let pacientes = [];
+        
+        async function loadPacientes(search = '') {
+            try {
+                const url = search ? `${API_URL}/pacientes/listar.php?search=${encodeURIComponent(search)}` : `${API_URL}/pacientes/listar.php`;
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                if (data.success) {
+                    pacientes = data.data;
+                    document.getElementById('total-count').textContent = `${pacientes.length} pacientes`;
+                    
+                    const tbody = document.getElementById('pacientes-tbody');
+                    
+                    if (pacientes.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="5" style="text-align: center;">No hay pacientes registrados</td></tr>';
+                    } else {
+                        tbody.innerHTML = pacientes.map(p => `
+                            <tr>
+                                <td><strong>${p.nombre}</strong></td>
+                                <td>${p.email}</td>
+                                <td>${p.telefono}</td>
+                                <td>${formatDate(p.created_at)}</td>
+                                <td>
+                                    <button class="action-btn" onclick="viewPaciente(${p.id})" title="Ver detalles">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                    </button>
+                                    <button class="action-btn" onclick="viewHistorial(${p.id})" title="Ver historial">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                            <polyline points="14 2 14 8 20 8"></polyline>
+                                        </svg>
+                                    </button>
+                                </td>
+                            </tr>
+                        `).join('');
+                    }
+                }
+            } catch (error) {
+                console.error('Error cargando pacientes:', error);
+            }
+        }
+        
+        function viewPaciente(id) {
+            const paciente = pacientes.find(p => p.id == id);
+            if (paciente) {
+                document.getElementById('modal-content').innerHTML = `
+                    <div style="display: grid; gap: 1rem;">
+                        <div><strong>Nombre:</strong> ${paciente.nombre}</div>
+                        <div><strong>Email:</strong> ${paciente.email}</div>
+                        <div><strong>Teléfono:</strong> ${paciente.telefono}</div>
+                        <div><strong>Fecha de nacimiento:</strong> ${paciente.fecha_nacimiento || 'No especificada'}</div>
+                        <div><strong>Dirección:</strong> ${paciente.direccion || 'No especificada'}</div>
+                        <div><strong>Alergias:</strong> ${paciente.alergias || 'Ninguna registrada'}</div>
+                        <div><strong>Enfermedades crónicas:</strong> ${paciente.enfermedades_cronicas || 'Ninguna registrada'}</div>
+                        <div><strong>Registrado:</strong> ${formatDate(paciente.created_at)}</div>
+                    </div>
+                `;
+                document.getElementById('modal-paciente').classList.add('active');
+            }
+        }
+        
+        function viewHistorial(id) {
+            window.location.href = `historial.html?paciente_id=${id}`;
+        }
+        
+        function closeModal() {
+            document.getElementById('modal-paciente').classList.remove('active');
+        }
+        
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+        
+        function logout() {
+            localStorage.clear();
+            window.location.href = 'login.html';
+        }
+        
+        let searchTimeout;
+        document.getElementById('search').addEventListener('input', function() {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => loadPacientes(this.value), 300);
+        });
+        
+        loadPacientes();
+    </script>
+</body>
+</html>

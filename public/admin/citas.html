@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Citas - DentalCare CRM</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <a href="../index.html" class="sidebar-logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2C8 2 6 5 6 8c0 3 1 5 2 7s2 5 2 7c0 1 1 2 2 2s2-1 2-2c0-2 1-5 2-7s2-4 2-7c0-3-2-6-6-6z"/>
+                </svg>
+                DentalCare
+            </a>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Dashboard</a></li>
+                <li><a href="citas.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>Mis Citas</a></li>
+                <li><a href="pacientes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>Pacientes</a></li>
+                <li><a href="historial.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>Historial Clínico</a></li>
+                <li><a href="pagos.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>Pagos</a></li>
+                <li><a href="servicios.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle></svg>Servicios</a></li>
+                <li><a href="facturas.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>Facturas</a></li>
+                <li><a href="#" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>Cerrar Sesión</a></li>
+            </ul>
+        </aside>
+        
+        <main class="main-content">
+            <div class="dashboard-header">
+                <h1>Mis Citas</h1>
+                <div class="user-info">
+                    <select id="filter-estado" style="padding: 0.75rem 1rem; border: 2px solid var(--gray-200); border-radius: 8px; margin-right: 1rem;">
+                        <option value="">Todos los estados</option>
+                        <option value="pendiente">Pendiente</option>
+                        <option value="confirmada">Confirmada</option>
+                        <option value="completada">Completada</option>
+                        <option value="cancelada">Cancelada</option>
+                    </select>
+                    <input type="date" id="filter-fecha" style="padding: 0.75rem 1rem; border: 2px solid var(--gray-200); border-radius: 8px;">
+                </div>
+            </div>
+            
+            <!-- Info del doctor logueado -->
+            <div class="data-card" style="margin-bottom: 1rem; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: white;">
+                <p style="margin: 0;">Mostrando solo las citas asignadas a: <strong id="doctor-nombre">Cargando...</strong></p>
+            </div>
+            
+            <div class="data-card">
+                <div class="card-header">
+                    <h2>Citas Asignadas</h2>
+                    <span id="total-count" style="color: var(--gray-500);">0 citas</span>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Paciente</th>
+                            <th>Teléfono</th>
+                            <th>Servicio</th>
+                            <th>Fecha</th>
+                            <th>Hora</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="citas-tbody">
+                        <tr>
+                            <td colspan="7" style="text-align: center;">Cargando...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Modal Factura -->
+    <div class="modal" id="factura-modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h2>Factura</h2>
+                <button class="close-btn" onclick="closeFacturaModal()">&times;</button>
+            </div>
+            <div id="factura-content"></div>
+            <div class="form-actions" style="margin-top: 1rem;">
+                <button type="button" class="btn btn-secondary" onclick="closeFacturaModal()">Cerrar</button>
+                <button type="button" class="btn btn-primary" onclick="imprimirFactura()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                        <rect x="6" y="14" width="12" height="8"></rect>
+                    </svg>
+                    Imprimir
+                </button>
+                <button type="button" class="btn btn-success" onclick="enviarNotificacion()" style="background: #10b981;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    Enviar al Paciente
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const userType = localStorage.getItem('user_type');
+        const adminId = localStorage.getItem('admin_id');
+        const adminNombre = localStorage.getItem('admin_nombre');
+        
+        if (userType !== 'admin' || !adminId) {
+            window.location.href = 'login.html';
+        }
+        
+        // Mostrar nombre del doctor
+        document.getElementById('doctor-nombre').textContent = adminNombre || 'Doctor';
+        
+        const API_URL = '../../api';
+        let facturaActual = null;
+        
+        async function loadCitas() {
+            try {
+                const estado = document.getElementById('filter-estado').value;
+                const fecha = document.getElementById('filter-fecha').value;
+                
+                let url = `${API_URL}/citas/listar.php?doctor_id=${adminId}`;
+                if (estado) url += `&estado=${estado}`;
+                if (fecha) url += `&fecha=${fecha}`;
+                
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const citas = data.data;
+                    document.getElementById('total-count').textContent = `${citas.length} citas`;
+                    
+                    const tbody = document.getElementById('citas-tbody');
+                    
+                    if (citas.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="7" style="text-align: center;">No tienes citas asignadas</td></tr>';
+                    } else {
+                        tbody.innerHTML = citas.map(cita => `
+                            <tr>
+                                <td><strong>${cita.paciente_nombre}</strong></td>
+                                <td>${cita.paciente_telefono}</td>
+                                <td>${cita.servicio_nombre}</td>
+                                <td>${formatDate(cita.fecha)}</td>
+                                <td>${cita.hora.substring(0, 5)}</td>
+                                <td><span class="badge badge-${cita.estado}">${cita.estado}</span></td>
+                                <td>
+                                    <button class="action-btn" onclick="updateCita(${cita.id}, 'confirmada')" title="Confirmar">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                    </button>
+                                    <button class="action-btn" onclick="completarYFacturar(${cita.id}, ${cita.paciente_id})" title="Completar y Facturar" style="color: #10b981;">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                                    </button>
+                                    <button class="action-btn" onclick="updateCita(${cita.id}, 'cancelada')" title="Cancelar">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                                    </button>
+                                </td>
+                            </tr>
+                        `).join('');
+                    }
+                }
+            } catch (error) {
+                console.error('Error cargando citas:', error);
+            }
+        }
+        
+        async function updateCita(id, estado) {
+            try {
+                const response = await fetch(`${API_URL}/citas/actualizar.php`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id, estado })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    loadCitas();
+                }
+            } catch (error) {
+                console.error('Error actualizando cita:', error);
+            }
+        }
+        
+        async function completarYFacturar(citaId, pacienteId) {
+            try {
+                await fetch(`${API_URL}/citas/actualizar.php`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id: citaId, estado: 'completada' })
+                });
+                
+                const response = await fetch(`${API_URL}/facturas/crear.php`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ cita_id: citaId, paciente_id: pacienteId })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    facturaActual = data.factura_id;
+                    await mostrarFactura(data.factura_id);
+                    loadCitas();
+                } else {
+                    alert(data.error || 'Error al crear factura');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error al procesar');
+            }
+        }
+        
+        async function mostrarFactura(facturaId) {
+            try {
+                const response = await fetch(`${API_URL}/facturas/obtener.php?id=${facturaId}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const f = data.data;
+                    const itemsHtml = f.items.map(item => `
+                        <tr>
+                            <td style="padding: 12px; border-bottom: 1px solid #eee;">${item.descripcion}</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #eee; text-align: center;">${item.cantidad}</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #eee; text-align: right;">$${parseFloat(item.precio_unitario).toFixed(2)}</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #eee; text-align: right;">$${parseFloat(item.subtotal).toFixed(2)}</td>
+                        </tr>
+                    `).join('');
+                    
+                    document.getElementById('factura-content').innerHTML = `
+                        <div id="factura-print" style="background: white; padding: 2rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 2rem; border-bottom: 2px solid #2563eb; padding-bottom: 1rem;">
+                                <div>
+                                    <h1 style="color: #2563eb; margin: 0; font-size: 2rem;">DentalCare</h1>
+                                    <p style="color: #666; margin: 0.5rem 0 0 0;">Clínica Dental Profesional</p>
+                                </div>
+                                <div style="text-align: right;">
+                                    <h2 style="margin: 0; color: #333;">FACTURA</h2>
+                                    <p style="color: #2563eb; font-weight: bold; margin: 0.5rem 0 0 0;">${f.numero_factura}</p>
+                                    <p style="color: #666; margin: 0.25rem 0 0 0;">Fecha: ${new Date(f.created_at).toLocaleDateString('es-ES')}</p>
+                                </div>
+                            </div>
+                            
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                                <div style="background: #f8fafc; padding: 1rem; border-radius: 8px;">
+                                    <h4 style="margin: 0 0 0.5rem 0; color: #666; font-size: 0.875rem;">FACTURAR A:</h4>
+                                    <p style="margin: 0; font-weight: 600;">${f.paciente_nombre}</p>
+                                    <p style="margin: 0.25rem 0 0 0; color: #666;">${f.paciente_email}</p>
+                                    <p style="margin: 0.25rem 0 0 0; color: #666;">${f.paciente_telefono || ''}</p>
+                                </div>
+                                <div style="background: #f8fafc; padding: 1rem; border-radius: 8px;">
+                                    <h4 style="margin: 0 0 0.5rem 0; color: #666; font-size: 0.875rem;">DETALLES DE CITA:</h4>
+                                    <p style="margin: 0;">Fecha: ${formatDate(f.cita_fecha)}</p>
+                                    <p style="margin: 0.25rem 0 0 0;">Hora: ${f.cita_hora.substring(0, 5)}</p>
+                                </div>
+                            </div>
+                            
+                            <table style="width: 100%; border-collapse: collapse; margin-bottom: 1.5rem;">
+                                <thead>
+                                    <tr style="background: #2563eb; color: white;">
+                                        <th style="padding: 12px; text-align: left;">Descripción</th>
+                                        <th style="padding: 12px; text-align: center;">Cant.</th>
+                                        <th style="padding: 12px; text-align: right;">Precio Unit.</th>
+                                        <th style="padding: 12px; text-align: right;">Subtotal</th>
+                                    </tr>
+                                </thead>
+                                <tbody>${itemsHtml}</tbody>
+                            </table>
+                            
+                            <div style="display: flex; justify-content: flex-end;">
+                                <div style="width: 250px;">
+                                    <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+                                        <span>Subtotal:</span>
+                                        <span>$${parseFloat(f.subtotal).toFixed(2)}</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #eee;">
+                                        <span>IVA (16%):</span>
+                                        <span>$${parseFloat(f.impuesto).toFixed(2)}</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; padding: 0.75rem 0; font-size: 1.25rem; font-weight: bold; color: #2563eb;">
+                                        <span>Total:</span>
+                                        <span>$${parseFloat(f.total).toFixed(2)}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #eee; text-align: center; color: #666;">
+                                <p style="margin: 0;">Gracias por confiar en DentalCare</p>
+                            </div>
+                        </div>
+                    `;
+                    
+                    document.getElementById('factura-modal').classList.add('active');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+        
+        function closeFacturaModal() {
+            document.getElementById('factura-modal').classList.remove('active');
+        }
+        
+        function imprimirFactura() {
+            const contenido = document.getElementById('factura-print').innerHTML;
+            const ventana = window.open('', '_blank');
+            ventana.document.write(`
+                <html>
+                <head>
+                    <title>Factura - DentalCare</title>
+                    <style>body { font-family: Arial, sans-serif; margin: 0; padding: 20px; }</style>
+                </head>
+                <body>${contenido}<script>window.onload = function() { window.print(); }<\/script></body>
+                </html>
+            `);
+            ventana.document.close();
+        }
+        
+        async function enviarNotificacion() {
+            if (!facturaActual) return;
+            
+            try {
+                const response = await fetch(`${API_URL}/facturas/enviar-notificacion.php`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ factura_id: facturaActual })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert(data.message);
+                } else {
+                    alert(data.error || 'Error al enviar notificación');
+                }
+            } catch (error) {
+                alert('Error de conexión');
+            }
+        }
+        
+        function formatDate(dateStr) {
+            const date = new Date(dateStr + 'T00:00:00');
+            return date.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+        
+        function logout() {
+            localStorage.clear();
+            window.location.href = 'login.html';
+        }
+        
+        document.getElementById('filter-estado').addEventListener('change', loadCitas);
+        document.getElementById('filter-fecha').addEventListener('change', loadCitas);
+        
+        loadCitas();
+    </script>
+</body>
+</html>

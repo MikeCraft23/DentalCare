@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrativo - DentalCare CRM</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="../index.html" class="sidebar-logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2C8 2 6 5 6 8c0 3 1 5 2 7s2 5 2 7c0 1 1 2 2 2s2-1 2-2c0-2 1-5 2-7s2-4 2-7c0-3-2-6-6-6z"/>
+                </svg>
+                DentalCare
+            </a>
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="dashboard.html" class="active">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                        Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="citas.html">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        Citas
+                    </a>
+                </li>
+                <li>
+                    <a href="pacientes.html">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                        Pacientes
+                    </a>
+                </li>
+                <li>
+                    <a href="historial.html">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                        Historial Clínico
+                    </a>
+                </li>
+                <li>
+                    <a href="pagos.html">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="1" x2="12" y2="23"></line>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                        Pagos
+                    </a>
+                </li>
+                <li>
+                    <a href="servicios.html">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        Servicios
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="logout()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                        Cerrar Sesión
+                    </a>
+                </li>
+            </ul>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="dashboard-header">
+                <h1>Dashboard</h1>
+                <div class="user-info">
+                    <span id="admin-name">Administrador</span>
+                    <div class="user-avatar" id="admin-avatar">AD</div>
+                </div>
+            </div>
+            
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-pacientes">0</h3>
+                        <p>Total Pacientes</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="citas-hoy">0</h3>
+                        <p>Citas Hoy</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon yellow">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="citas-pendientes">0</h3>
+                        <p>Citas Pendientes</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="1" x2="12" y2="23"></line>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="ingresos-mes">$0</h3>
+                        <p>Ingresos del Mes</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Citas Recientes -->
+            <div class="data-card">
+                <div class="card-header">
+                    <h2>Citas Recientes</h2>
+                    <a href="citas.html" class="btn btn-secondary">Ver todas</a>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Paciente</th>
+                            <th>Servicio</th>
+                            <th>Fecha</th>
+                            <th>Hora</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="citas-tbody">
+                        <tr>
+                            <td colspan="6" style="text-align: center;">Cargando...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        const userType = localStorage.getItem('user_type');
+        const adminName = localStorage.getItem('admin_name');
+        
+        if (userType !== 'admin') {
+            window.location.href = 'login.html';
+        }
+        
+        if (adminName) {
+            document.getElementById('admin-name').textContent = adminName;
+            const initials = adminName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+            document.getElementById('admin-avatar').textContent = initials;
+        }
+        
+        const API_URL = '../../api';
+        
+        async function loadDashboard() {
+            try {
+                const response = await fetch(`${API_URL}/dashboard/estadisticas.php`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const stats = data.data;
+                    
+                    document.getElementById('total-pacientes').textContent = stats.total_pacientes;
+                    document.getElementById('citas-hoy').textContent = stats.citas_hoy;
+                    document.getElementById('citas-pendientes').textContent = stats.citas_pendientes;
+                    document.getElementById('ingresos-mes').textContent = `$${parseFloat(stats.ingresos_mes).toFixed(2)}`;
+                    
+                    const tbody = document.getElementById('citas-tbody');
+                    
+                    if (stats.citas_recientes.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">No hay citas registradas</td></tr>';
+                    } else {
+                        tbody.innerHTML = stats.citas_recientes.map(cita => `
+                            <tr>
+                                <td>${cita.paciente_nombre}</td>
+                                <td>${cita.servicio_nombre}</td>
+                                <td>${formatDate(cita.fecha)}</td>
+                                <td>${cita.hora.substring(0, 5)}</td>
+                                <td><span class="badge badge-${cita.estado}">${cita.estado}</span></td>
+                                <td>
+                                    <button class="action-btn" onclick="updateCita(${cita.id}, 'confirmada')" title="Confirmar">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                    </button>
+                                    <button class="action-btn" onclick="updateCita(${cita.id}, 'completada')" title="Completar">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                    </button>
+                                    <button class="action-btn" onclick="updateCita(${cita.id}, 'cancelada')" title="Cancelar">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                                    </button>
+                                </td>
+                            </tr>
+                        `).join('');
+                    }
+                }
+            } catch (error) {
+                console.error('Error cargando dashboard:', error);
+            }
+        }
+        
+        async function updateCita(id, estado) {
+            try {
+                const response = await fetch(`${API_URL}/citas/actualizar.php`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id, estado })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    loadDashboard();
+                }
+            } catch (error) {
+                console.error('Error actualizando cita:', error);
+            }
+        }
+        
+        function formatDate(dateStr) {
+            const date = new Date(dateStr + 'T00:00:00');
+            return date.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
+        }
+        
+        function logout() {
+            localStorage.clear();
+            window.location.href = 'login.html';
+        }
+        
+        loadDashboard();
+    </script>
+</body>
+</html>
